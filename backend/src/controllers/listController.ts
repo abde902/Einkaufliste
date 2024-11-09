@@ -1,9 +1,10 @@
-// controllers/listController.ts
 import { Request, Response } from 'express';
 import { ShoppingList, Item } from '../models/list';
 import Joi from 'joi';
+import { loadData, saveData } from '../dataStorage';
 
-let shoppingLists: ShoppingList[] = [];
+// Load data from JSON file into memory on startup
+let shoppingLists: ShoppingList[] = loadData();
 
 // Validation schema for shopping lists
 const listSchema = Joi.object({
@@ -42,6 +43,7 @@ export const createList = (req: Request, res: Response): void => {
     };
 
     shoppingLists.push(newList);
+    saveData(shoppingLists);  // Save to JSON file after creation
     res.status(201).json(newList);
 };
 
@@ -56,6 +58,7 @@ export const archiveList = (req: Request, res: Response): void => {
     }
 
     list.archived = true;
+    saveData(shoppingLists);  // Save to JSON file after update
     res.json({ message: "Shopping list archived", list });
 };
 
@@ -70,6 +73,7 @@ export const unarchiveList = (req: Request, res: Response): void => {
     }
 
     list.archived = false;
+    saveData(shoppingLists);  // Save to JSON file after update
     res.json({ message: "Shopping list unarchived", list });
 };
 
@@ -103,6 +107,7 @@ export const updateList = (req: Request, res: Response): void => {
 
     list.name = name || list.name;
     list.description = description || list.description;
+    saveData(shoppingLists);  // Save to JSON file after update
 
     res.json(list);
 };
@@ -118,6 +123,7 @@ export const deleteList = (req: Request, res: Response): void => {
     }
 
     shoppingLists.splice(index, 1);
+    saveData(shoppingLists);  // Save to JSON file after deletion
     res.status(204).json({ message: "Shopping list deleted" });
 };
 
@@ -145,6 +151,7 @@ export const addItemToList = (req: Request, res: Response): void => {
     };
 
     list.items.push(newItem);
+    saveData(shoppingLists);  // Save to JSON file after adding item
     res.status(201).json(newItem);
 };
 
@@ -169,6 +176,7 @@ export const updateItem = (req: Request, res: Response): void => {
     item.description = description || item.description;
     item.quantity = quantity !== undefined ? quantity : item.quantity;
     item.purchased = purchased !== undefined ? purchased : item.purchased;
+    saveData(shoppingLists);  // Save to JSON file after updating item
 
     res.json(item);
 };
@@ -190,6 +198,7 @@ export const deleteItem = (req: Request, res: Response): void => {
     }
 
     list.items.splice(itemIndex, 1);
+    saveData(shoppingLists);  // Save to JSON file after deleting item
     res.status(204).json({ message: "Item deleted" });
 };
 
@@ -249,6 +258,7 @@ export const updateItemPriority = (req: Request, res: Response): void => {
     }
 
     item.priority = priority;
+    saveData(shoppingLists);  // Save to JSON file after updating priority
     res.json({ message: "Item priority updated", item });
 };
 
