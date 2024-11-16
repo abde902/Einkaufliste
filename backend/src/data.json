@@ -1,1 +1,43 @@
-[]
+[
+  {
+    "id": "2024-11-14T17:50:52.582Z",
+    "name": "monatkauflistn",
+    "description": "Einkauf für die Wochenj",
+    "createdAt": "2024-11-14T17:50:52.582Z",
+    "items": [
+      {
+        "id": "2024-11-14T20:04:29.935Z",
+        "name": "piz",
+        "description": "5 Packungen k",
+        "quantity": 3,
+        "purchased": true,
+        "priority": "mittel"
+      },
+      {
+        "id": "2024-11-15T19:17:30.579Z",
+        "name": "aaaaaaaaaaa",
+        "description": "jjjjjjjjjj",
+        "quantity": 4,
+        "purchased": false,
+        "priority": "mittel"
+      },
+      {
+        "id": "2024-11-15T20:57:45.568Z",
+        "name": "tggg",
+        "description": "gfff6",
+        "quantity": 44,
+        "purchased": true,
+        "priority": "hoch"
+      }
+    ],
+    "archived": false
+  },
+  {
+    "id": "2024-11-16T15:29:43.015Z",
+    "name": "hhhhhhhhhhhhj",
+    "description": "hggggggggn",
+    "createdAt": "2024-11-16T15:29:43.015Z",
+    "items": [],
+    "archived": false
+  }
+]

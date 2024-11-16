@@ -1,14 +1,15 @@
-// index.ts
 import express from 'express';
-import listRoutes from './routes/listRoutes';
+import cors from 'cors'; // Importiere cors
 
 const app = express();
-const PORT = 3000;
+const PORT = 3001;
 
 // Middleware
+app.use(cors()); // CORS aktivieren für alle Routen
 app.use(express.json());
 
-// API-Routen
+// API-Routen importieren und anwenden
+import listRoutes from './routes/listRoutes';
 app.use('/api', listRoutes);
 
 app.listen(PORT, () => {

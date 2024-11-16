@@ -17,6 +17,7 @@ const itemSchema = Joi.object({
     name: Joi.string().min(3).required(),
     description: Joi.string().min(5).required(),
     quantity: Joi.number().integer().positive().required(),
+    purchased: Joi.boolean().optional(),
     priority: Joi.string().valid('hoch', 'mittel', 'niedrig').optional()
 });
 
@@ -156,9 +157,10 @@ export const addItemToList = (req: Request, res: Response): void => {
 };
 
 // Update an item within a shopping list
+// Update an item within a shopping list
 export const updateItem = (req: Request, res: Response): void => {
     const { id, itemId } = req.params;
-    const { name, description, quantity, purchased } = req.body;
+    const { name, description, quantity, purchased, priority } = req.body; // Priority aus dem Request-Body holen
 
     const list = shoppingLists.find(list => list.id === id);
     if (!list) {
@@ -172,14 +174,22 @@ export const updateItem = (req: Request, res: Response): void => {
         return;
     }
 
+    // Aktualisiere die Felder, falls sie im Request-Body vorhanden sind
     item.name = name || item.name;
     item.description = description || item.description;
     item.quantity = quantity !== undefined ? quantity : item.quantity;
     item.purchased = purchased !== undefined ? purchased : item.purchased;
-    saveData(shoppingLists);  // Save to JSON file after updating item
 
-    res.json(item);
+    // Priority hinzufügen
+    if (priority !== undefined) {
+        item.priority = priority;
+    }
+
+    saveData(shoppingLists); // Speichere die Änderungen in der JSON-Datei
+
+    res.json(item); // Rückgabe des aktualisierten Artikels
 };
+
 
 // Delete an item from a shopping list
 export const deleteItem = (req: Request, res: Response): void => {
@@ -280,4 +290,16 @@ export const filterItemsByPriority = (req: Request, res: Response): void => {
 
     const filteredItems = list.items.filter(item => item.priority === priority);
     res.json(filteredItems);
+};
+// Abrufen einer spezifischen Einkaufsliste
+export const getListById = (req: Request, res: Response): void => {
+    const { id } = req.params; // ID aus der Route extrahieren
+    const list = shoppingLists.find(list => list.id === id); // Einkaufsliste suchen
+
+    if (!list) {
+        res.status(404).json({ message: "Einkaufsliste nicht gefunden." }); // Fehler, wenn nicht gefunden
+        return;
+    }
+
+    res.status(200).json(list); // Gefundene Liste zurückgeben
 };

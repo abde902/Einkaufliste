@@ -15,7 +15,9 @@ import {
     getActiveLists,
     filterListsByItem,
     updateItemPriority,         // New route to update item priority
-    filterItemsByPriority       // New route to filter items by priority
+    filterItemsByPriority,
+    getListById
+    // New route to filter items by priority
 } from '../controllers/listController';
 
 const router = Router();
@@ -25,6 +27,7 @@ router.get('/lists', getAllLists);
 router.post('/lists', createList);
 router.put('/lists/:id', updateList);
 router.delete('/lists/:id', deleteList);
+router.get('/lists/:id', getListById); // Neue Route hinzufügen
 
 // Routes for items within a shopping list
 router.post('/lists/:id/items', addItemToList);
