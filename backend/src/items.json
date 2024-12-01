@@ -1,0 +1,42 @@
+[
+  {
+    "id": "2024-11-24T21:30:23.870Z",
+    "name": "dddddddd",
+    "description": "ddddddddddddd",
+    "quantity": 1,
+    "purchased": false,
+    "priority": "hoch"
+  },
+  {
+    "id": "2024-11-25T01:44:46.453Z",
+    "name": "euen Artikel hinzufügen",
+    "description": "Neuen Artikel hinzufügen",
+    "quantity": 1,
+    "purchased": false,
+    "priority": "hoch"
+  },
+  {
+    "id": "2024-11-30T22:43:23.388Z",
+    "name": "Updated Milk",
+    "description": "1 Liter Updated Milk",
+    "quantity": 3,
+    "purchased": false,
+    "priority": "niedrig"
+  },
+  {
+    "id": "2024-12-01T02:04:48.439Z",
+    "name": "samir salit",
+    "description": "rrrrrrrrrrrrrrrrrrr",
+    "quantity": 1,
+    "purchased": false,
+    "priority": "hoch"
+  },
+  {
+    "id": "2024-12-01T02:11:38.928Z",
+    "name": "llllllllllllllllllllllllll",
+    "description": "oooooooooooooooooooo",
+    "quantity": 5,
+    "purchased": false,
+    "priority": "mittel"
+  }
+]

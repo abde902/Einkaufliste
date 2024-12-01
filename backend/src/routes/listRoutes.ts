@@ -1,4 +1,3 @@
-// routes/listRoutes.ts
 import { Router } from 'express';
 import {
     getAllLists,
@@ -9,41 +8,36 @@ import {
     updateItem,
     deleteItem,
     searchLists,
-    archiveList,
-    unarchiveList,
-    getArchivedLists,
-    getActiveLists,
     filterListsByItem,
-    updateItemPriority,         // New route to update item priority
-    filterItemsByPriority,
-    getListById
-    // New route to filter items by priority
+    getListById,getQRCode,
+    getAllItems,getSortedItems,
+    createItem, removeItemFromSpecificList
 } from '../controllers/listController';
 
 const router = Router();
 
-// Routes for shopping lists
-router.get('/lists', getAllLists);
-router.post('/lists', createList);
-router.put('/lists/:id', updateList);
-router.delete('/lists/:id', deleteList);
-router.get('/lists/:id', getListById); // Neue Route hinzufügen
+// Such- und Filterrouten (zuerst, um Konflikte zu vermeiden)
+router.get('/lists/search', searchLists); // Nach Einkaufslisten suchen
+router.get('/lists/filter', filterListsByItem); // Einkaufslisten nach Artikelnamen filtern
 
-// Routes for items within a shopping list
-router.post('/lists/:id/items', addItemToList);
-router.put('/lists/:id/items/:itemId', updateItem);
-router.delete('/lists/:id/items/:itemId', deleteItem);
+// Einkaufslisten-Routen
+router.get('/lists', getAllLists); // Alle Einkaufslisten abrufen
+router.put('/lists/:id', updateList); // Einkaufsliste aktualisieren
+router.delete('/lists/:id', deleteList); // Einkaufsliste löschen
+router.get('/lists/:id', getListById); // Spezifische Einkaufsliste abrufen
+router.post('/lists', createList); // Neue Einkaufsliste erstellen
 
-// Search and filter routes
-router.get('/lists/search', searchLists);
-router.get('/lists/filter', filterListsByItem);
-router.put('/lists/:id/archive', archiveList);
-router.put('/lists/:id/unarchive', unarchiveList);
-router.get('/lists/filter/archived', getArchivedLists);
-router.get('/lists/filter/active', getActiveLists);
+// Artikel in Einkaufslisten
+router.post('/lists/:id/items', addItemToList); // Artikel zu einer Einkaufsliste hinzufügen
+router.put('/lists/:id/items/:itemId', updateItem); // Artikel in einer Einkaufsliste aktualisieren
+router.delete('/lists/:listId/items/:itemId', removeItemFromSpecificList); // Artikel aus einer spezifischen Einkaufsliste entfernen
+router.get('/lists/:id/sorted-items', getSortedItems);
 
-// New routes for item priority
-router.put('/lists/:id/items/:itemId/priority', updateItemPriority);   // Route to update item priority
-router.get('/lists/:id/items/filter', filterItemsByPriority);          // Route to filter items by priority
+// Unabhängige Artikel-Routen
+router.get('/items', getAllItems); // Alle Artikel abrufen
+router.post('/items', createItem); // Neuen Artikel erstellen
+router.put('/items/:id', updateItem); // Artikel aktualisieren
+router.delete('/items/:id', deleteItem); // Artikel löschen
+router.get('/lists/:id/qrcode', getQRCode);
 
 export default router;
