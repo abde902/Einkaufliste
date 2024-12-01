@@ -1,0 +1,190 @@
+/* src/components/ShoppingListDetailPage.css */
+
+/* Container für die Seite */
+.container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 80px;
+    font-family: Arial, sans-serif;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background-color: #f7f9fc;
+}
+
+/* Hauptüberschrift */
+h1 {
+    color: #333;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Buttons Styling */
+button {
+    padding: 15px ;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+
+
+}
+
+/* Spezifische Button-Farben */
+button.btn-primary {
+    background-color: #007bff;
+    color: white;
+
+}
+
+button.btn-primary:hover {
+    background-color: #0056b3;
+
+}
+
+button.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+button.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+button.btn-success {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px; /* Innenabstand */
+    border: none; /* Kein Rahmen */
+
+}
+
+button.btn-success:hover {
+    background-color: #218838;
+
+}
+
+button.btn-danger {
+    background-color: #dc3545;
+    color: white;
+    margin-left: 15px
+}
+
+button.btn-danger:hover {
+    background-color: #c82333;
+}
+
+button.btn-warning {
+    background-color: #ffc107;
+    color: #212529;
+    margin-left: 10px;
+    margin-top: 15px;
+      }
+
+button.btn-warning:hover {
+    background-color: #e0a800;
+    margin-left: 10px;
+}
+
+button.btn-info {
+    background-color: #17a2b8;
+    color: white;
+    margin-left: 250px;
+}
+
+button.btn-info:hover {
+    background-color: #138496;
+
+}
+
+/* Formulareingabefelder */
+input,
+select {
+    display: block;
+    width: 100%;
+    padding: 8px 10px;
+    margin: 8px 0;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+
+}
+
+/* Fokuseffekt für Eingabefelder */
+input:focus,
+select:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Leere Felder hervorheben */
+input:invalid,
+select:invalid {
+    border-color: #dc3545;
+    background-color: #f8d7da;
+}
+
+input:invalid:focus,
+select:invalid:focus {
+    box-shadow: 0 0 5px rgba(220, 53, 69, 0.5);
+}
+
+/* Styling für Artikelkarten */
+.items {
+
+    border: 1px solid #504e4e;
+    padding: 15px ;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background-color: #6a94e3;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.shopping-item {
+    border: 1px solid #504e4e;
+    padding: 5px ;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background-color: #d67809;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Hover-Effekt für Artikelkarten */
+.shopping-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+.items:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Überschrift der Artikelkarte */
+ h3 {
+    color: #333;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+/* Beschreibung und Details */
+ p {
+    color: #121010;
+    margin: 5px 0;
+}
+
+/* Button-Gruppe für Aktionen */
+ .action-buttons {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}

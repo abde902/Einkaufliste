@@ -337,10 +337,9 @@ export const getSortedItems = (req: Request, res: Response): void => {
     const list = shoppingLists.find((list) => list.id === id);
     if (!list) {
          res.status(404).json({ message: 'Einkaufsliste nicht gefunden' });
-    }
+   return }
 
     // Artikel nach Priorität sortieren
-    // @ts-ignore
     const sortedItems = list.items.sort((a, b) => {
         const aPriority = priorityOrder[a.priority || 'mittel'];
         const bPriority = priorityOrder[b.priority || 'mittel'];

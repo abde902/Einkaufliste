@@ -1,17 +1,25 @@
 [
   {
-    "id": "2024-12-01T02:22:05.106Z",
-    "name": "hhhhhhhhhhh",
-    "description": "hhhhhhhhhhhh",
-    "createdAt": "2024-12-01T02:22:05.106Z",
+    "id": "2024-12-01T19:44:41.956Z",
+    "name": "list der woche ",
+    "description": "18.2024",
+    "createdAt": "2024-12-01T19:44:41.956Z",
     "items": [
       {
-        "id": "2024-11-24T21:30:23.870Z",
-        "name": "dddddddd",
-        "description": "ddddddddddddd",
+        "id": "2024-12-01T19:44:21.534Z",
+        "name": "milch",
+        "description": "milch",
         "quantity": 1,
-        "purchased": false,
-        "priority": "hoch"
+        "purchased": true,
+        "priority": "mittel"
+      },
+      {
+        "id": "2024-12-01T19:57:00.891Z",
+        "name": "iiiiiiiiiiiiiiii",
+        "description": "ooooooooooooooooo",
+        "quantity": 1,
+        "purchased": true,
+        "priority": "mittel"
       }
     ],
     "archived": false
